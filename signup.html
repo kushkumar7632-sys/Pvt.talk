@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Create your approved Pvt.बातें account — अपनी बातें, अपनों के साथ।">
+  <meta name="theme-color" content="#070d0b">
+  <title>Pvt.बातें | Private Chat</title>
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('pvt_batein_theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="auth-page">
+  <header class="auth-topbar">
+    <a href="index.html" class="brand-lockup" aria-label="Pvt.बातें Home">
+      <img src="assets/logo.svg" alt="Pvt.बातें logo" class="brand-logo" width="38" height="38">
+      <span class="brand-wordmark" style="font-size:1.2rem;">
+        <span class="brand-pvt">Pvt</span><span class="brand-dot">.</span><span class="brand-hi">बातें</span>
+      </span>
+    </a>
+    <div class="auth-topbar-actions">
+      <button type="button" class="icon-btn" id="themeToggleBtn" title="Toggle light/dark theme" aria-label="Toggle theme"></button>
+      <a href="login.html" class="btn btn-secondary btn-sm">Sign In</a>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-shell">
+      <section class="auth-brand-panel" aria-label="Private registration notice">
+        <div>
+          <div class="auth-hero-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Restricted &middot; 5 Approved Slots</span>
+          </div>
+          <h1 class="auth-hero-title">
+            <span class="brand-wordmark" style="font-size:inherit;">
+              <span class="brand-pvt">Pvt</span><span class="brand-dot">.</span><span class="brand-hi">बातें</span>
+            </span>
+          </h1>
+          <p class="auth-hero-tagline">अपनी बातें, अपनों के साथ।</p>
+          <p class="auth-hero-desc">
+            Registration is strictly limited to 5 pre-approved community emails.
+            Your email and optional invite code are verified by Firebase Realtime Database Security Rules.
+          </p>
+
+          <div class="auth-features">
+            <div class="auth-feature-item">
+              <span class="auth-feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+              </span>
+              <span>Database-enforced 5-user allowlist prevents unauthorized sign-ups</span>
+            </div>
+            <div class="auth-feature-item">
+              <span class="auth-feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </span>
+              <span>Email verification required before joining any conversation</span>
+            </div>
+            <div class="auth-feature-item">
+              <span class="auth-feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <span>Passwords are handled solely by Firebase Auth — never stored in DB</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-brand-footer">
+          <span>Slots: 1 – 5 Only</span>
+          <span>Invite Protected</span>
+        </div>
+      </section>
+
+      <section class="auth-form-panel" aria-label="Signup form">
+        <div id="signupView">
+          <div class="auth-form-header">
+            <h1>Claim your slot</h1>
+            <p>Use the email address pre-approved by your group admin.</p>
+          </div>
+
+          <div id="configWarning" class="alert alert-warning hidden" role="alert" style="margin-top:14px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div><strong>Firebase Setup Required:</strong> Configure <code>js/firebase-config.js</code> before registering. See <code>README.md</code>.</div>
+          </div>
+
+          <div id="signupAlert" class="alert alert-error hidden" role="alert" style="margin-top:14px;"></div>
+
+          <form id="signupForm" class="auth-form" style="margin-top:16px;" novalidate>
+            <div class="field">
+              <label class="field-label" for="signupUsername">Display name / Username</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </span>
+                <input type="text" id="signupUsername" class="input" placeholder="e.g. Aarav" minlength="2" maxlength="32" autocomplete="nickname" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="signupEmail">Approved email address</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </span>
+                <input type="email" id="signupEmail" class="input" placeholder="you@example.com" autocomplete="email" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="signupInviteCode">
+                <span>Invite code</span>
+                <span class="text-muted" style="font-size:0.74rem;font-weight:400;">If set by admin</span>
+              </label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                </span>
+                <input type="text" id="signupInviteCode" class="input" placeholder="Optional private invite code" maxlength="40" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="signupPassword">Password</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <input type="password" id="signupPassword" class="input has-right" placeholder="Min 8 characters" minlength="8" autocomplete="new-password" required>
+                <button type="button" class="input-toggle" id="toggleSignupPw" aria-label="Show password">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <div class="pw-strength" aria-live="polite">
+                <div class="pw-bars">
+                  <span class="pw-bar" data-bar="1"></span>
+                  <span class="pw-bar" data-bar="2"></span>
+                  <span class="pw-bar" data-bar="3"></span>
+                  <span class="pw-bar" data-bar="4"></span>
+                </div>
+                <span class="pw-label" id="pwLabel">Use 8+ characters with numbers or symbols</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="signupConfirm">Confirm password</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <input type="password" id="signupConfirm" class="input" placeholder="Re-enter password" autocomplete="new-password" required>
+              </div>
+            </div>
+
+            <button type="submit" id="signupSubmitBtn" class="btn btn-primary btn-full">
+              Create Private Account
+            </button>
+          </form>
+
+          <p class="auth-switch">
+            Already registered? <a href="login.html">Sign in here</a>
+          </p>
+        </div>
+
+        <!-- Post-Signup Email Verification Notice -->
+        <div id="signupSuccessView" class="hidden">
+          <div class="auth-notice-card">
+            <div class="auth-notice-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <h2>Account created!</h2>
+            <p class="text-secondary" style="font-size:0.9rem;">
+              Your private slot (<strong id="claimedSlotLabel">Slot</strong>) has been reserved for
+              <strong id="signupSuccessEmail"></strong>. Click the verification link we just emailed you, then continue to Pvt.बातें.
+            </p>
+            <div id="signupVerifyAlert" class="alert hidden" role="alert"></div>
+            <button type="button" id="signupCheckVerifiedBtn" class="btn btn-primary btn-full">I’ve Verified — Open Chat</button>
+            <button type="button" id="signupResendBtn" class="btn btn-secondary btn-full">Resend Verification Email</button>
+            <a href="login.html" class="btn btn-ghost btn-full">Go to Sign In</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="auth-footer-note">
+    <strong>Pvt.बातें</strong> &middot; अपनी बातें, अपनों के साथ।
+  </footer>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script type="module">
+    import { initThemeToggle } from './js/utils.js';
+    import { initSignupPage } from './js/auth.js';
+    initThemeToggle('#themeToggleBtn');
+    initSignupPage();
+  </script>
+</body>
+</html>
